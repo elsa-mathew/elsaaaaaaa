@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <div class="main-head">
+        <h1>PARKING LOT TICKETING SYSTEM</h1>
+    </div>
+    <h2>WELCOME TO THE LOGIN HUB</h2>
+    <div class="option-container">
+        <div class="option-box">
+            <p>Are you an ADMIN?</p>
+            <button onclick="location.href='admin_login'" class="btn">ADMIN</button>
+        </div>
+        <div class="option-box">
+            <p>Are you a STAFF?</p>
+            <button onclick="location.href='staff_login'" class="btn">STAFF</button>
+        </div>
+    </div>
+</body>
+</html>

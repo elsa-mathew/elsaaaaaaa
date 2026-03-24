@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Tickets Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+</head>
+
+<body class="ticket-page">
+    <div>
+        <h1> Generate Ticket </h1>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <script>
+                    alert("{{ messages[0] }}");
+                </script>
+            {% endif %}
+        {% endwith %}   
+        <button onclick="location.href='/'" class="logout-btn">Logout</button>                         
+    </div>
+    <div class="ticket-container">
+        <form action="/submit" method="POST">
+        <h2>Vehicle Details</h2>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Choose vehicle Type:</label>
+                <select name="vehicle_type" required>
+                    <option disabled selected>Select Option</option>
+                    <option value="bike">Bike</option>
+                    <option value="auto">Auto</option>
+                    <option value="car">Car</option>
+                    <option value="bus">Bus</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Enter Vehicle number:</label>
+                <input type="text" name="vehicle_number" required>
+            </div>
+        </div>
+
+        <h2>Entry Details</h2>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Entry date:</label>
+                <input type="date" name="entry_date" id="entry_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Exit date:</label>
+                <input type="date" name="exit_date" id="exit_date">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Entry time:</label>
+                <input type="time" name="entry_time" id="entry_time" required>
+            </div>
+
+            <div class="form-group">
+                <label>Exit time:</label>
+                <input type="time" name="exit_time" id="exit_time">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Amount:</label>
+                <input type="number" name="amount">
+            </div>
+        </div>
+
+        <button type="submit" class="g-btn">Generate</button>   
+        </form>
+    </div>
+</body>
+</html>
+
+<script>
+    let today = new Date().toISOString().split("T")[0];
+    document.getElementsByName("entry_date")[0].min = today;
+    document.getElementsByName("exit_date")[0].min = today;
+</script>
+<script>
+const entryDate = document.getElementById("entry_date");
+const exitDate = document.getElementById("exit_date");
+const entryTime = document.getElementById("entry_time");
+const exitTime = document.getElementById("exit_time");
+
+// Restrict exit date
+entryDate.addEventListener("change", function () {
+    exitDate.min = this.value;
+});
+
+// Validate time when changed
+exitTime.addEventListener("change", function () {
+    if (entryDate.value === exitDate.value) {
+        if (exitTime.value < entryTime.value) {
+            alert("Exit time cannot be before entry time!");
+            exitTime.value = "";
+        }
+    }
+});
+
+//Also validate when entry time changes
+entryTime.addEventListener("change", function () {
+    if (entryDate.value === exitDate.value) {
+        if (exitTime.value && exitTime.value < entryTime.value) {
+            alert("Exit time cannot be before entry time!");
+            exitTime.value = "";
+        }
+    }
+});
+</script>
